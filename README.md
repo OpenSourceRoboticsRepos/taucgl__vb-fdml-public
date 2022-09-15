@@ -2,6 +2,16 @@
 
 This is a C++ library (with optional Python bindings) for computing robot localization using only a few distance measurements.
 
+## Project Structure
+
+* The main C++ library (called "vbfdml") code can be found in `libs/vbfdml`
+* The C++ code for the Python binding of the library (called "vbfdmlpy") can be bound in `libs/vbfdmlpy`
+* A C++ GUI interface for experimneting with workspaces and measurements is in `apps/vbfdml_viewer`
+* The experiments presented in the paper are in `python/experiments`
+
+When building using CMake, the location of all executables and libraries can be found in the `build` directory,
+under the corresponding directory name of the source code.
+
 ## Installation and Usage
 
 Use CMake to build the C++ library, the GUI viewer and the Python bindings.
