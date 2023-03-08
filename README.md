@@ -2,6 +2,10 @@
 
 This is a C++ library (with optional Python bindings) for computing robot localization using only a few distance measurements.
 
+A faster, minimal, single header implementation of the same algorithm (as well as Python bindings) can be found here: 
+[https://bitbucket.org/taucgl/vb-fdml-nano-public/src/main/](https://bitbucket.org/taucgl/vb-fdml-nano-public/src/main/)
+
+
 ## Project Structure
 
 * The main C++ library (called "vbfdml") code can be found in `libs/vbfdml`
