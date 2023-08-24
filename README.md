@@ -62,6 +62,6 @@ Use CMake to build the C++ library, the GUI viewer and the Python bindings.
 9. Run: `brew install wxwidgets`
 10. Run: `brew install cgal`
 
-## References
+## Reference
 
 [1] M. M. Bilevich, S. M. LaValle and D. Halperin, "Sensor Localization by Few Distance Measurements via the Intersection of Implicit Manifolds," *2023 IEEE International Conference on Robotics and Automation (ICRA)*, London, United Kingdom, 2023, pp. 1912-1918, doi: 10.1109/ICRA48891.2023.10160553.
