@@ -1,9 +1,11 @@
 # Voxel-Based Approximation of Manifold Intersection for a Few-Distance-Measurements Localization #
 
-This is a C++ library (with optional Python bindings) for computing robot localization using only a few distance measurements.
 
-A faster, minimal, single header implementation of the same algorithm (as well as Python bindings) can be found here: 
-[https://bitbucket.org/taucgl/vb-fdml-nano-public/src/main/](https://bitbucket.org/taucgl/vb-fdml-nano-public/src/main/)
+## A faster, minimal, single header implementation of the same algorithm (as well as Python bindings) can be found here: [https://bitbucket.org/taucgl/vb-fdml-nano-public/src/main/](https://bitbucket.org/taucgl/vb-fdml-nano-public/src/main/)
+
+-------------------------------------
+
+This is a C++ library (with optional Python bindings) for computing robot localization using only a few distance measurements.
 
 
 ## Project Structure
@@ -60,15 +62,6 @@ Use CMake to build the C++ library, the GUI viewer and the Python bindings.
 9. Run: `brew install wxwidgets`
 10. Run: `brew install cgal`
 
-### Installation for Ubuntu
+## References
 
-NOTE: Currently not compiling for Linux
-
-1. Run: `sudo apt-get install build-essential`
-2. Run: `sudo apt-get install libglew-dev`
-3. Run: `sudo apt-get install libglm-dev`
-4. Run: `sudo apt-get install libwxgtk3.0-gtk3-dev`
-5. Run: `sudo apt-get install libcgal-dev`
-6. Run: `sudo apt install ocl-icd-opencl-dev`
-7. Run: `sudo apt-get install libboost-all-dev`
-7. Run: `sudo apt-get install cmake`
+[1] M. M. Bilevich, S. M. LaValle and D. Halperin, "Sensor Localization by Few Distance Measurements via the Intersection of Implicit Manifolds," *2023 IEEE International Conference on Robotics and Automation (ICRA)*, London, United Kingdom, 2023, pp. 1912-1918, doi: 10.1109/ICRA48891.2023.10160553.
