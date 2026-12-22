@@ -1,0 +1,44 @@
+diff -ru a/libs/vbfdml/src/marching_voxels.cpp b/libs/vbfdml/src/marching_voxels.cpp
+--- a/libs/vbfdml/src/marching_voxels.cpp	2026-12-22 02:58:48.918124703 +0100
++++ b/libs/vbfdml/src/marching_voxels.cpp	2026-12-22 02:58:48.934124816 +0100
+@@ -22,7 +22,7 @@
+     int pow = 1;
+     for (int i = 0; i < d; i++)
+         pow *= n;
+-    buffer = new float[pow];
++    buffer = new float[pow]();
+     this->n = n;
+     this->d = d;
+     this->pow = pow;
+@@ -92,6 +92,9 @@
+ 
+     // Generate output buffer
+     cl_mem outputBuffer = clCreateBuffer(context, CL_MEM_WRITE_ONLY, output.pow * sizeof(float), NULL, &ret);
++    // The kernels do not write every voxel, and a new OpenCL buffer has undefined contents
++    const float zero = 0.f;
++    ret = clEnqueueFillBuffer(commandQueue, outputBuffer, &zero, sizeof(float), 0, output.pow * sizeof(float), 0, NULL, NULL);
+ 
+     // Generate extent buffer
+     cl_mem extentBuffer = clCreateBuffer(context, CL_MEM_READ_ONLY, output.d * sizeof(float), NULL, &ret);
+diff -ru a/libs/vbfdml/src/vbfdml.cpp b/libs/vbfdml/src/vbfdml.cpp
+--- a/libs/vbfdml/src/vbfdml.cpp	2026-12-22 02:58:48.918124703 +0100
++++ b/libs/vbfdml/src/vbfdml.cpp	2026-12-22 02:58:48.934124816 +0100
+@@ -94,6 +94,9 @@
+ 
+     // Generate output buffer
+     cl_mem outputBuffer = clCreateBuffer(context, CL_MEM_WRITE_ONLY, output.pow * sizeof(float), NULL, &ret);
++    // The kernels do not write every voxel, and a new OpenCL buffer has undefined contents
++    const float zero = 0.f;
++    ret = clEnqueueFillBuffer(commandQueue, outputBuffer, &zero, sizeof(float), 0, output.pow * sizeof(float), 0, NULL, NULL);
+ 
+     // Generate manifold buffers
+     cl_mem m1Buffer = clCreateBuffer(context, CL_MEM_READ_ONLY, m1.pow * sizeof(float), NULL, &ret);
+@@ -104,6 +107,8 @@
+     // Generate conv3d buffers
+     cl_mem m1ConvBuffer = clCreateBuffer(context, CL_MEM_READ_WRITE, m1.pow * sizeof(float), NULL, &ret);
+     cl_mem m2ConvBuffer = clCreateBuffer(context, CL_MEM_READ_WRITE, m2.pow * sizeof(float), NULL, &ret);
++    ret = clEnqueueFillBuffer(commandQueue, m1ConvBuffer, &zero, sizeof(float), 0, m1.pow * sizeof(float), 0, NULL, NULL);
++    ret = clEnqueueFillBuffer(commandQueue, m2ConvBuffer, &zero, sizeof(float), 0, m2.pow * sizeof(float), 0, NULL, NULL);
+ 
+     // Get information
+     size_t maxWgSize;
